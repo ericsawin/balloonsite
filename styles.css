@@ -1,0 +1,111 @@
+
+header {
+    background-color: #2d4392;
+    padding: 10px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    font-family: sans-serif;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #e0e0e0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+h1 {
+    font-size: 24px;
+    display: block;
+}
+
+nav a {
+    font-size: 20px;
+    color: white;
+    margin: 0;
+    text-decoration: none;
+}
+
+nav ul {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 10px;
+}
+
+nav li {
+    padding-right: 1rem;
+    font-size: 1.5rem;
+}
+
+ul {
+    list-style-type: none;
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+    padding-inline-start: 40px;
+    unicode-bidi: isolate;
+}
+
+h2 {
+    font-size: 22px;
+    color: #2d4392;
+    margin: 20px;
+    
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0px;
+    padding: 0;
+    background-color: #f4f4f4;
+    padding-bottom: 60px;
+}
+
+main p {
+    line-height: 1.6;
+    font-size: 18px;
+    margin: 20px;
+    color: #333;
+}
+
+footer {
+    background-color: #2d4392;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    font-size: 14px;
+    margin-top: 20px;
+    font-family: sans-serif;
+    font-weight: bold;
+    border-top: 2px solid #e0e0e0;
+}
+
+form {
+    margin: 20px;
+}
+
+img {
+    max-width: 20%;
+    height: auto;
+    margin: 10px;
+}
+
+.review-form {
+    display: flex;
+    flex-direction: column;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.reservation-form {
+    display: flex;
+    flex-direction: column;
+    max-width: 400px;
+    margin: 0 auto;
+}

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Balloon Site</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Triangle Ballooning</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="reserve.html">Book a Flight</a></li>
+                <li><a href="review.html">Review</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <h2>Reserve a Flight</h2>
+            <form action="#" method="post" class="reservation-form">
+                <label for="flight-date">Flight Date:</label>
+                <input type="date" id="flight-date" name="flight-date" required>
+
+                <label for="num-people">Number of People:</label>
+                <input type="number" id="num-people" name="num-people" min="1" max="10" required>
+
+                <label for="name">Your Name:</label>
+                <input type="text" id="name" name="name" required>
+
+                <button type="submit">Reserve Flight</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Triangle Ballooning. All rights reserved.</p>
+    </footer>
+</body>
+</html>
