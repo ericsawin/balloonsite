@@ -40,4 +40,40 @@
         <p>&copy; 2025 Triangle Ballooning. All rights reserved.</p>
     </footer>
 </body>
+
+<div id="animationOverlay"></div>
+
+<script>
+  const form = document.querySelector('.reservation-form');
+  const overlay = document.getElementById('animationOverlay');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault(); // remove this line if you ever add a real backend
+
+    // Show success + trigger animation
+    alert('Flight reserved! Watch the balloon take off! Balloon');
+    launchBalloons();
+  });
+
+  function launchBalloons() {
+    for (let i = 0; i < 7; i++) {
+      const balloon = document.createElement('div');
+      balloon.textContent = 'Hot Air Balloon';
+      balloon.style.cssText = `
+        position: fixed;
+        bottom: -100px;
+        left: ${Math.random() * 100}vw;
+        font-size: ${60 + Math.random() * 40}px;
+        pointer-events: none;
+        z-index: 9999;
+        animation: fly 4s ease-out forwards;
+        animation-delay: ${i * 0.3}s;
+      `;
+      overlay.appendChild(balloon);
+
+      // Remove after animation
+      balloon.addEventListener('animationend', () => balloon.remove());
+    }
+  }
+</script>
 </html>
