@@ -48,56 +48,47 @@
   const images = gallery.querySelectorAll('img');
   let current = 0;
 
-  // Wrap everything in a nice carousel container
+  // Set up the carousel container
   gallery.style.cssText = `
     position: relative;
-    max-width: 800px;      /* ← change this number to make it smaller/bigger */
-    margin: 2rem auto;
+    max-width: 800px;          /* change this to make smaller/bigger */
+    margin: 3rem auto;
     overflow: hidden;
     border-radius: 16px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    aspect-ratio: 16/10;
     background: #000;
   `;
 
-  // Make images fit nicely inside the container
-  images.forEach(img => {
+  // Style all images: absolute position + fade effect
+  images.forEach((img, i) => {
     img.style.cssText = `
-      display: none;
+      position: absolute;
+      top: 0; left: 0;
       width: 100%;
-      height: auto;
+      height: 100%;
       object-fit: cover;
+      opacity: 0;
+      transition: opacity 1.2s ease-in-out;
     `;
+    if (i === 0) img.style.opacity = '1';  // show first image
   });
-  images[0].style.display = 'block';
 
-  // Create simple prev/next buttons
-  const prev = document.createElement('button');
-  prev.textContent = 'Previous';
-  prev.style.cssText = 'position:absolute; left:10px; top:50%; transform:translateY(-50%); z-index:10; background:rgba(0,0,0,0.6); color:white; border:none; padding:12px 16px; cursor:pointer; font-size:18px; border-radius:50%;';
-
-  const next = document.createElement('button');
-  next.textContent = 'Next';
-  next.style.cssText = 'position:absolute; right:10px; top:50%; transform:translateY(-50%); z-index:10; background:rgba(0,0,0,0.6); color:white; border:none; padding:12px 16px; cursor:pointer; font-size:18px; border-radius:50%;';
-
-  gallery.appendChild(prev);
-  gallery.appendChild(next);
-
-  function show(n) {
-    images.forEach(img => img.style.display = 'none');
-    images[n].style.display = 'block';
+  // Auto-rotate every 4 seconds with smooth fade
+  function nextImage() {
+    images[current].style.opacity = '0';
+    current = (current + 1) % images.length;
+    images[current].style.opacity = '1';
   }
 
-  next.onclick = () => show(current = (current + 1) % images.length);
-  prev.onclick = () => show(current = (current - 1 + images.length) % images.length);
-
-  // Optional auto-play
-  setInterval(() => next.click(), 5000);
+  // Start the fade carousel
+  setInterval(nextImage, 4000);
 </script>
 
 <style>
-  /* Optional: make it even smaller on phones */
-  @media (max-width: 640px) {
-    .gallery { max-width: 95% !important; }
+  /* Optional: make it smaller on mobile */
+  @media (max-width: 768px) {
+    .gallery { max-width: 95% !important; aspect-ratio: 4/3; }
   }
 </style>
 
