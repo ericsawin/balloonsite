@@ -28,8 +28,6 @@
             <div class="gallery">
                 <img src="unnamed (1).jpg" alt="Colorful Balloons">
                 <img src="unnamed.jpg" alt="Balloon Arch">
-                <img src="unnamed (10).jpg" alt="Balloon Standup">
-                <img src="unnamed (11).jpg" alt="Balloon in the Sky">
             </div>
         </section>
     </main>
@@ -44,4 +42,35 @@
         <p>&copy; 2025 Triangle Ballooning. All rights reserved.</p>
     </footer>
 </body>
+
+<script>
+    const gallery = document.querySelector('.gallery');
+    const imgs = gallery.querySelectorAll('img');
+    const displayImg = imgs[0];
+    const allSources = [...imgs].map(img => img.src);
+
+
+    imgs.forEach((img, i) => i > 0 && img.remove());
+
+
+    displayImg.style.transition = 'opacity 1.2s ease-in-out';
+
+    let currentSrc = displayImg.src;
+
+    function changeImage() {
+        displayImg.style.opacity = '0';
+
+        setTimeout(() => {
+        let nextSrc;
+        do {
+            nextSrc = allSources[Math.floor(Math.random() * allSources.length)];
+        } while (nextSrc === currentSrc);
+
+        displayImg.src = currentSrc = nextSrc;
+        displayImg.style.opacity = '1';
+        }, 600);
+    }
+
+    setInterval(changeImage, 5000);
+</script>
 </html>
