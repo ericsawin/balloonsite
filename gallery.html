@@ -49,73 +49,64 @@
   const gallery = document.querySelector('.gallery');
   const imgs = gallery.querySelectorAll('img');
   let index = 0;
-  let autoRotate;
 
-  // ——— Layout: 4 big images in a row ———
+  // ——— Tight 4-image layout ———
   gallery.style.cssText = `
     position: relative;
-    max-width: 1600px;
+    max-width: 1800px;
     margin: 4rem auto;
     display: grid;
     grid-template-columns: 1fr 1fr 1fr 1fr;
-    gap: 40px;
-    padding: 40px 20px;
+    gap: 8px;
+    padding: 0 10px;
     overflow: hidden;
   `;
 
-  // ——— Style every image ———
+  // ——— Big sharp images ———
   imgs.forEach(img => {
     img.style.cssText = `
       width: 100%;
-      height: auto;
-      border-radius: 20px;
-      box-shadow: 0 15px 40px rgba(0,0,0,0.25);
-      opacity: 0;
-      transition: opacity 1.6s ease-in-out;
-      aspect-ratio: 4 / 3;
+      height: 520px;
       object-fit: cover;
+      opacity: 0;
+      transition: opacity 1.8s ease-in-out;
+      border-radius: 0;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.3);
     `;
   });
 
-  // ——— Show next set of 4 images with fade ———
+  // ——— Show next 4 images with fade ———
   function showNextSet() {
-    // Fade out current
+    // Fade out current set
     imgs.forEach(img => img.style.opacity = '0');
 
-    // Fade in next 4 after a short delay
+    // Fade in next 4 after short delay
     setTimeout(() => {
       for (let i = 0; i < 4; i++) {
         const pos = (index + i) % imgs.length;
         if (imgs[pos]) imgs[pos].style.opacity = '1';
       }
       index = (index + 4) % imgs.length;
-    }, 800);
+    }, 900);
 
-    // Random delay between 5500 and 6000 ms
-    const nextDelay = 5500 + Math.random() * 500;
-    clearInterval(autoRotate);
-    autoRotate = setInterval(showNextSet, nextDelay);
+    // Schedule next change with a NEW random delay between 5500–6000 ms
+    const randomDelay = 5500 + Math.random() * 500;  // 5500 to 6000
+    setTimeout(showNextSet, randomDelay);
   }
 
   // ——— Start the carousel ———
-  showNextSet();                    // show first 4 immediately
-  autoRotate = setInterval(showNextSet, 5800);
+  showNextSet();  // Show first set immediately
 </script>
 
 <style>
-  /* Mobile: stack vertically */
-  @media (max-width: 1024px) {
-    .gallery {
-      grid-template-columns: 1fr 1fr !important;
-      gap: 30px !important;
-    }
+  /* Responsive fallback */
+  @media (max-width: 1200px) {
+    .gallery { grid-template-columns: 1fr 1fr; }
+    .gallery img { height: 420px; }
   }
-  @media (max-width: 640px) {
-    .gallery {
-      grid-template-columns: 1fr !important;
-      gap: 25px !important;
-      padding: 20px !important;
-    }
+  @media (max-width: 768px) {
+    .gallery { grid-template-columns: 1fr; gap: 12px; padding: 0 15px; }
+    .gallery img { height: 320px; }
   }
 </style>
 
