@@ -47,24 +47,38 @@
 
 <script>
   const images = document.querySelectorAll('.gallery img');
+  let currentlyVisible = 0;  // track how many are visible
 
   images.forEach(img => {
-    // Start each image hidden
+    // Start all hidden
     img.style.opacity = '0';
     img.style.transition = 'opacity 2s ease-in-out';
 
-    // Function to fade in → wait random time → fade out → repeat
-    function cycle() {
-      img.style.opacity = '1';
-      setTimeout(() => {
-        img.style.opacity = '0';
-        // Random delay between 5500 and 6000 ms before next fade-in
-        setTimeout(cycle, 5500 + Math.random() * 500);
-      }, 2000); // how long it stays visible (2 seconds)
+    function fadeIn() {
+      // Only allow fade-in if fewer than 2 are currently visible
+      if (currentlyVisible < 2) {
+        img.style.opacity = '1';
+        currentlyVisible++;
+
+        // Stay visible for 2 seconds, then fade out
+        setTimeout(fadeOut, 2000);
+      } else {
+        // If 2 are already visible, wait and try again later
+        setTimeout(fadeIn, 800 + Math.random() * 600);
+      }
     }
 
-    // Start each image at a slightly different time so they don’t sync
-    setTimeout(cycle, Math.random() * 3000);
+    function fadeOut() {
+      img.style.opacity = '0';
+      currentlyVisible--;
+
+      // After fading out, wait a random 5500–6000 ms before trying to appear again
+      const randomDelay = 5500 + Math.random() * 500;
+      setTimeout(fadeIn, randomDelay);
+    }
+
+    // Start each image at a random offset so they don't sync
+    setTimeout(fadeIn, Math.random() * 4000);
   });
 </script>
 
