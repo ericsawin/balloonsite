@@ -76,4 +76,19 @@
     }
   }
 </script>
+
+<style>
+  @keyframes fly {
+    to {
+      transform: translateY(-120vh) rotate(20deg);
+      opacity: 0;
+    }
+  }
+  #animationOverlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+  }
+</style>
 </html>
