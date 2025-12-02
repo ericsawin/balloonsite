@@ -43,34 +43,26 @@
     </footer>
 </body>
 
+<div class="gallery-nav">
+  <button id="prev">Previous</button>
+  <button id="next">Next</button>
+</div>
 <script>
-    const gallery = document.querySelector('.gallery');
-    const imgs = gallery.querySelectorAll('img');
-    const displayImg = imgs[0];
-    const allSources = [...imgs].map(img => img.src);
+  const img = document.querySelector('.gallery img');
+  const all = [...document.querySelectorAll('.gallery img')].map(i => i.src);
 
+  document.querySelectorAll('.gallery img').forEach((i, idx) => idx > 0 && i.remove());
 
-    imgs.forEach((img, i) => i > 0 && img.remove());
+  let i = 0;
 
+  document.getElementById('next').onclick = () => {
+    i = (i + 1) % all.length;
+    img.src = all[i];
+  };
 
-    displayImg.style.transition = 'opacity 1.2s ease-in-out';
-
-    let currentSrc = displayImg.src;
-
-    function changeImage() {
-        displayImg.style.opacity = '0';
-
-        setTimeout(() => {
-        let nextSrc;
-        do {
-            nextSrc = allSources[Math.floor(Math.random() * allSources.length)];
-        } while (nextSrc === currentSrc);
-
-        displayImg.src = currentSrc = nextSrc;
-        displayImg.style.opacity = '1';
-        }, 600);
-    }
-
-    setInterval(changeImage, 5000);
+  document.getElementById('prev').onclick = () => {
+    i = (i - 1 + all.length) % all.length;
+    img.src = all[i];
+  };
 </script>
 </html>

@@ -53,9 +53,8 @@
   const form = document.querySelector('.review-form');
   const reviewsList = document.getElementById('reviewsList');
 
-  // Load saved reviews
   function loadReviews() {
-    reviewsList.innerHTML = '<h3>Recent Reviews</h3>'; // clear and add title
+    reviewsList.innerHTML = '<h3>Recent Reviews</h3>';
     const saved = JSON.parse(localStorage.getItem('balloonReviews') || '[]');
     if (saved.length === 0) {
       reviewsList.innerHTML += '<p>No reviews yet — be the first!</p>';
@@ -64,7 +63,6 @@
     saved.forEach((review, index) => addReview(review, index));
   }
 
-  // Add a review + delete button
   function addReview(review, index) {
     const div = document.createElement('div');
     div.style = 'background:white; padding:1rem; margin:1rem 0; border-left:5px solid #e74c3c; border-radius:8px; position:relative;';
@@ -79,17 +77,16 @@
     reviewsList.appendChild(div);
   }
 
-  // Delete a review
+  //delete
   window.deleteReview = function(index) {
     if (!confirm('Delete this review?')) return;
 
     const saved = JSON.parse(localStorage.getItem('balloonReviews') || '[]');
-    saved.splice(index, 1); // remove it
+    saved.splice(index, 1);
     localStorage.setItem('balloonReviews', JSON.stringify(saved));
-    loadReviews(); // refresh the list
+    loadReviews();
   };
 
-  // Submit new review
   form.addEventListener('submit', e => {
     e.preventDefault();
     const rating = document.getElementById('rating').value;
@@ -107,11 +104,10 @@
     saved.unshift(newReview);
     localStorage.setItem('balloonReviews', JSON.stringify(saved));
 
-    loadReviews(); // refresh list with new review
+    loadReviews();
     form.reset();
   });
 
-  // Load on start
   loadReviews();
 </script>
 </html>
