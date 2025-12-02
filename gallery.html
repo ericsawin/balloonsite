@@ -46,68 +46,26 @@
 </body>
 
 <script>
-  const gallery = document.querySelector('.gallery');
-  const imgs = gallery.querySelectorAll('img');
-  let index = 0;
+  const images = document.querySelectorAll('.gallery img');
 
-  // ——— Tight 4-image layout ———
-  gallery.style.cssText = `
-    position: relative;
-    max-width: 1800px;
-    margin: 4rem auto;
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
-    gap: 8px;
-    padding: 0 10px;
-    overflow: hidden;
-  `;
+  images.forEach(img => {
+    // Start each image hidden
+    img.style.opacity = '0';
+    img.style.transition = 'opacity 2s ease-in-out';
 
-  // ——— Big sharp images ———
-  imgs.forEach(img => {
-    img.style.cssText = `
-      width: 100%;
-      height: 520px;
-      object-fit: cover;
-      opacity: 0;
-      transition: opacity 1.8s ease-in-out;
-      border-radius: 0;
-      box-shadow: 0 10px 35px rgba(0,0,0,0.3);
-    `;
+    // Function to fade in → wait random time → fade out → repeat
+    function cycle() {
+      img.style.opacity = '1';
+      setTimeout(() => {
+        img.style.opacity = '0';
+        // Random delay between 5500 and 6000 ms before next fade-in
+        setTimeout(cycle, 5500 + Math.random() * 500);
+      }, 2000); // how long it stays visible (2 seconds)
+    }
+
+    // Start each image at a slightly different time so they don’t sync
+    setTimeout(cycle, Math.random() * 3000);
   });
-
-  // ——— Show next 4 images with fade ———
-  function showNextSet() {
-    // Fade out current set
-    imgs.forEach(img => img.style.opacity = '0');
-
-    // Fade in next 4 after short delay
-    setTimeout(() => {
-      for (let i = 0; i < 4; i++) {
-        const pos = (index + i) % imgs.length;
-        if (imgs[pos]) imgs[pos].style.opacity = '1';
-      }
-      index = (index + 4) % imgs.length;
-    }, 900);
-
-    // Schedule next change with a NEW random delay between 5500–6000 ms
-    const randomDelay = 5500 + Math.random() * 500;  // 5500 to 6000
-    setTimeout(showNextSet, randomDelay);
-  }
-
-  // ——— Start the carousel ———
-  showNextSet();  // Show first set immediately
 </script>
-
-<style>
-  /* Responsive fallback */
-  @media (max-width: 1200px) {
-    .gallery { grid-template-columns: 1fr 1fr; }
-    .gallery img { height: 420px; }
-  }
-  @media (max-width: 768px) {
-    .gallery { grid-template-columns: 1fr; gap: 12px; padding: 0 15px; }
-    .gallery img { height: 320px; }
-  }
-</style>
 
 </html>
