@@ -44,6 +44,16 @@
 <div id="animationOverlay"></div>
 
 <script>
+
+    const form = document.querySelector('.reservation-form');
+  const overlay = document.getElementById('animationOverlay');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();               // remove this line if you ever add a real backend
+    alert('Flight reserved! Enjoy the ride!');
+    launchBalloons();
+  });
+
   function launchBalloons() {
     for (let i = 0; i < 8; i++) {
       const img = document.createElement('img');
