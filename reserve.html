@@ -44,51 +44,29 @@
 <div id="animationOverlay"></div>
 
 <script>
-  const form = document.querySelector('.reservation-form');
-  const overlay = document.getElementById('animationOverlay');
-
-  form.addEventListener('submit', function(e) {
-    e.preventDefault(); // remove this line if you ever add a real backend
-
-    // Show success + trigger animation
-    alert('Flight reserved! Watch the balloon take off!');
-    launchBalloons();
-  });
-
   function launchBalloons() {
-    for (let i = 0; i < 7; i++) {
-      const balloon = document.createElement('div');
-      balloon.textContent = 'Hot Air Balloon';
-      balloon.style.cssText = `
-        position: fixed;
-        bottom: -100px;
-        left: ${Math.random() * 100}vw;
-        font-size: ${60 + Math.random() * 40}px;
-        pointer-events: none;
-        z-index: 9999;
-        animation: fly 4s ease-out forwards;
-        animation-delay: ${i * 0.3}s;
+    for (let i = 0; i < 8; i++) {
+      const img = document.createElement('img');
+      img.src = 'Hot_Air_Balloon_Blue_Transparent_PNG_Clip_Art_Image.png';            // your image
+      img.style.cssText = `
+        position:fixed;
+        bottom:-200px;
+        left:${10 + i * 11}%;
+        width:${80 + Math.random() * 60}px;
+        pointer-events:none;
+        z-index:9999;
+        animation:fly 5s linear forwards;
+        animation-delay:${i * 0.3}s;
       `;
-      overlay.appendChild(balloon);
-
-      // Remove after animation
-      balloon.addEventListener('animationend', () => balloon.remove());
+      overlay.appendChild(img);
+      img.addEventListener('animationend', () => img.remove());
     }
   }
 </script>
 
 <style>
   @keyframes fly {
-    to {
-      transform: translateY(-120vh) rotate(20deg);
-      opacity: 0;
-    }
-  }
-  #animationOverlay {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 9999;
+    to { transform: translateY(-110vh); opacity: 0; }
   }
 </style>
 </html>
