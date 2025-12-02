@@ -109,3 +109,7 @@ img {
     max-width: 400px;
     margin: 0 auto;
 }
+
+@keyframes fly {
+    to { transform: translateY(-110vh); opacity: 0; }
+}

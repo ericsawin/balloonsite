@@ -46,37 +46,31 @@
 <script>
 
     const form = document.querySelector('.reservation-form');
-  const overlay = document.getElementById('animationOverlay');
+    const overlay = document.getElementById('animationOverlay');
 
-  form.addEventListener('submit', function(e) {
-    e.preventDefault();               // remove this line if you ever add a real backend
-    alert('Flight reserved! Enjoy the ride!');
-    launchBalloons();
-  });
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Flight reserved! Enjoy the ride!');
+        launchBalloons();
+    });
 
-  function launchBalloons() {
-    for (let i = 0; i < 8; i++) {
-      const img = document.createElement('img');
-      img.src = 'Hot_Air_Balloon_Blue_Transparent_PNG_Clip_Art_Image.png';            // your image
-      img.style.cssText = `
-        position:fixed;
-        bottom:-200px;
-        left:${10 + i * 11}%;
-        width:${80 + Math.random() * 60}px;
-        pointer-events:none;
-        z-index:9999;
-        animation:fly 5s linear forwards;
-        animation-delay:${i * 0.3}s;
-      `;
-      overlay.appendChild(img);
-      img.addEventListener('animationend', () => img.remove());
+    function launchBalloons() {
+        for (let i = 0; i < 8; i++) {
+        const img = document.createElement('img');
+        img.src = 'Hot_Air_Balloon_Blue_Transparent_PNG_Clip_Art_Image.png';
+        img.style.cssText = `
+            position:fixed;
+            bottom:-200px;
+            left:${10 + i * 11}%;
+            width:${80 + Math.random() * 60}px;
+            pointer-events:none;
+            z-index:9999;
+            animation:fly 5s linear forwards;
+            animation-delay:${i * 0.3}s;
+        `;
+        overlay.appendChild(img);
+        img.addEventListener('animationend', () => img.remove());
+        }
     }
-  }
 </script>
-
-<style>
-  @keyframes fly {
-    to { transform: translateY(-110vh); opacity: 0; }
-  }
-</style>
 </html>
