@@ -44,66 +44,60 @@
 </body>
 
 <script>
-  // Turn the static .gallery div into a basic carousel
   const gallery = document.querySelector('.gallery');
   const images = gallery.querySelectorAll('img');
   let current = 0;
 
-  // Hide all images except the first
-  images.forEach((img, i) => {
-    img.style.display = i === 0 ? 'block' : 'none';
-    img.style.maxWidth = '100%';
-    img.style.height = 'auto';
+  // Wrap everything in a nice carousel container
+  gallery.style.cssText = `
+    position: relative;
+    max-width: 800px;      /* ← change this number to make it smaller/bigger */
+    margin: 2rem auto;
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    background: #000;
+  `;
+
+  // Make images fit nicely inside the container
+  images.forEach(img => {
+    img.style.cssText = `
+      display: none;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    `;
   });
+  images[0].style.display = 'block';
 
   // Create simple prev/next buttons
-  const prevBtn = document.createElement('button');
-  prevBtn.textContent = 'Previous';
-  prevBtn.style.cssText = 'position:absolute; left:10px; top:50%; transform:translateY(-50%); z-index:10; padding:10px; background:rgba(0,0,0,0.5); color:white; border:none; cursor:pointer;';
+  const prev = document.createElement('button');
+  prev.textContent = 'Previous';
+  prev.style.cssText = 'position:absolute; left:10px; top:50%; transform:translateY(-50%); z-index:10; background:rgba(0,0,0,0.6); color:white; border:none; padding:12px 16px; cursor:pointer; font-size:18px; border-radius:50%;';
 
-  const nextBtn = document.createElement('button');
-  nextBtn.textContent = 'Next';
-  nextBtn.style.cssText = 'position:absolute; right:10px; top:50%; transform:translateY(-50%); z-index:10; padding:10px; background:rgba(0,0,0,0.5); color:white; border:none; cursor:pointer;';
+  const next = document.createElement('button');
+  next.textContent = 'Next';
+  next.style.cssText = 'position:absolute; right:10px; top:50%; transform:translateY(-50%); z-index:10; background:rgba(0,0,0,0.6); color:white; border:none; padding:12px 16px; cursor:pointer; font-size:18px; border-radius:50%;';
 
-  // Make gallery container relative so buttons stay inside
-  gallery.style.position = 'relative';
-  gallery.style.maxWidth = '100%';
-  gallery.style.margin = '2rem auto';
-  gallery.style.overflow = 'hidden';
+  gallery.appendChild(prev);
+  gallery.appendChild(next);
 
-  // Insert buttons
-  gallery.appendChild(prevBtn);
-  gallery.appendChild(nextBtn);
-
-  // Navigation functions
-  function showImage(index) {
-    images.forEach((img, i) => {
-      img.style.display = i === index ? 'block' : 'none';
-    });
+  function show(n) {
+    images.forEach(img => img.style.display = 'none');
+    images[n].style.display = 'block';
   }
 
-  nextBtn.onclick = () => {
-    current = (current + 1) % images.length;
-    showImage(current);
-  };
+  next.onclick = () => show(current = (current + 1) % images.length);
+  prev.onclick = () => show(current = (current - 1 + images.length) % images.length);
 
-  prevBtn.onclick = () => {
-    current = (current - 1 + images.length) % images.length;
-    showImage(current);
-  };
-
-  // Optional: auto-play every 5 seconds
-  setInterval(() => {
-    nextBtn.click();
-  }, 5000);
+  // Optional auto-play
+  setInterval(() => next.click(), 5000);
 </script>
 
 <style>
-  .gallery img {
-    display: block;
-    margin: 0 auto;
-    border-radius: 12px;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  /* Optional: make it even smaller on phones */
+  @media (max-width: 640px) {
+    .gallery { max-width: 95% !important; }
   }
 </style>
 
